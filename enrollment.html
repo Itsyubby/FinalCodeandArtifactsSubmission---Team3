@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Enrollment | Course Registration System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="navbar">
+  <h1 class="logo">Course Registration System</h1>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav aria-label="Main Navigation" id="mainNav">
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="course-search.html">Search</a></li>
+      <li><a href="registration.html">Register</a></li>
+      <li><a href="instructor.html">Instructor</a></li>
+      <li><a href="enrollment.html" class="active">Enrollment</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="container">
+  <h2 class="page-title">My Enrolled Sessions</h2>
+  <p class="page-subtitle">Viewing schedule for student <strong>STU101</strong> — Spring 2026</p>
+
+  <div id="enrollmentSummary" class="enrollment-summary" style="display:none;">
+    <div class="summary-stat">
+      <strong id="totalCourses">0</strong>
+      <span>Courses</span>
+    </div>
+    <div class="summary-stat">
+      <strong id="totalCredits">0</strong>
+      <span>Credit Hours</span>
+    </div>
+  </div>
+
+  <div class="view-toggle" id="viewToggle" style="display:none;">
+    <button class="btn btn-primary" id="btnListView">List View</button>
+    <button class="btn btn-secondary" id="btnCalView">Calendar View</button>
+  </div>
+
+  <section class="card" id="enrollmentListSection">
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th>Session</th>
+            <th>Instructor</th>
+            <th>Schedule</th>
+            <th>Room</th>
+            <th>Credits</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="enrollmentTableBody"></tbody>
+      </table>
+    </div>
+    <div id="enrollmentEmpty" class="empty-state" style="display:none;">
+      <div class="icon">📭</div>
+      <p>You are not enrolled in any sessions yet.</p>
+      <a href="registration.html" class="btn btn-primary" style="margin-top:14px; text-decoration:none;">Browse Sessions</a>
+    </div>
+  </section>
+
+  <div id="weeklyCalendar" style="display:none;"></div>
+
+  <!-- US#6 — Waitlisted sessions -->
+  <div id="waitlistSection" style="display:none; margin-top:28px;">
+    <h3 class="page-title" style="font-size:1.3rem; margin-bottom:6px;">Waitlisted Sessions</h3>
+    <p class="page-subtitle" style="margin-bottom:14px;">You are queued for these sessions. You'll be auto-enrolled when a seat opens.</p>
+    <section class="card">
+      <div class="table-wrapper">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Session</th>
+              <th>Instructor</th>
+              <th>Schedule</th>
+              <th>Position</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="waitlistTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© 2026 Course Registration System</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
